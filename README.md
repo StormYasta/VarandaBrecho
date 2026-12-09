@@ -1,0 +1,27 @@
+# Varanda Brechó — MVP v0.1.0
+
+Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para WooCommerce. Identidade extraída da imagem fornecida; textos, preços e peças são fictícios e devem ser aprovados. As imagens dos produtos são ilustrações locais, não fotografias do estoque.
+
+## Teste local / GitHub Pages
+
+- Vitrine: `index.html`, `assets/`. Sem dependências externas e sem build.
+- Execute `python -m http.server 8000` na raiz e abra `http://localhost:8000`.
+- Envie o conteúdo da raiz ao repositório, branch `main`. Em Settings → Pages → Build and deployment → Source, selecione GitHub Actions. Execute o workflow se necessário.
+- O workflow publica apenas `index.html` e `assets/`. PHP e WordPress não executam no GitHub Pages.
+- Funcionalidades: categorias, favoritos, busca, tamanho, preço, detalhes, sacola persistente localmente, máximo de 1 por peça, checkout simulado sem dados pessoais. A sacola não reserva estoque. Sem pagamentos ou pedidos reais.
+
+## WordPress / WooCommerce
+
+1. Em hospedagem de homologação com PHP e banco de dados, instale WordPress e WooCommerce.
+2. Compacte a pasta `wordpress/varanda-brecho` (ou utilize o ZIP do tema entregue separadamente), instale em Aparência → Temas → Adicionar novo → Enviar tema e ative.
+3. Conclua a configuração do WooCommerce, incluindo páginas Loja, Carrinho, Finalizar compra e Minha conta; defina BRL e idioma português do Brasil.
+4. Cadastre produtos simples, habilite gerenciamento de estoque, quantidade 1, venda individual e desative encomendas. Habilite ocultar produtos sem estoque se preferir. Use atributos globais Tamanho e Estado de conservação; cadastre medidas, marcas, defeitos e fotos reais. Configure categorias. A página inicial usa o catálogo nativo por shortcode.
+5. Configure gateway de pagamento em conta da lojista, integração de frete, retirada e notificações. Teste em sandbox/homologação e depois configure credenciais de produção com HTTPS.
+6. Defina textos legais, política de privacidade, troca/devolução, atendimento, dados da empresa e emissão fiscal. Confirme o processo com a lojista.
+7. Faça testes de responsividade, pedido, pagamento, cancelamento, reembolso, estoque concorrente, frete e segurança antes de liberar.
+
+## Limites desta versão
+
+- O tema reaproveita identidade e CSS; catálogo, carrinho e checkout de produção são nativos do WooCommerce. Não é uma conversão automática de toda a lógica JavaScript. Filtros avançados e favoritos do tema real requerem configuração/plugin ou implementação adicional.
+- Sem credenciais, banco, hospedagem, catálogo verdadeiro ou contratos de pagamentos/frete. O tema ainda precisa ser testado em instalação real com WooCommerce e blocos de checkout.
+- A logo está recortada da captura recebida; solicite o original em PNG/SVG antes da publicação final.
