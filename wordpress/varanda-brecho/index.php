@@ -1,0 +1,1 @@
+<?php get_header(); ?><main id="conteudo" class="wrap wp-content"><?php if (have_posts()): while (have_posts()): the_post(); ?><article <?php post_class(); ?>><h1><?php the_title(); ?></h1><?php the_content(); wp_link_pages(); ?></article><?php endwhile; the_posts_pagination(); else: ?><h1>Nenhum conteúdo encontrado</h1><?php endif; ?></main><?php get_footer(); ?>
