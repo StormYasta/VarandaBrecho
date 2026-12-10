@@ -1,4 +1,4 @@
-# Varanda Brechó — MVP v0.3.0
+# Varanda Brechó — MVP v0.3.1
 
 Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para WooCommerce. Identidade extraída da imagem fornecida; textos, preços e peças são fictícios e devem ser aprovados. As imagens dos produtos são ilustrações locais, não fotografias do estoque.
 
@@ -37,3 +37,7 @@ Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para Woo
 - A vitrine agora possui loja, seis páginas de produto, sobre e atendimento com navegação real por URLs HTML. A sacola continua em painel e localStorage. Formulários demonstrativos não enviam nem armazenam mensagens.
 - Instale também o plugin `wordpress/varanda-atendimento` como ZIP em Plugins → Adicionar novo. Ele cria páginas Sobre e Contato se não existirem; para páginas existentes, inclua os shortcodes `[varanda_sobre]` e `[varanda_contato]` manualmente. Configure Ajustes → Varanda Atendimento com dados reais e e-mail. Atendimentos ficam em registros privados e perguntas em fila de moderação; publique somente após escrever a resposta, sem dados pessoais. O WooCommerce mantém sua página individual nativa, com descrição e informações adicionais; o plugin acrescenta perguntas abaixo dela.
 - Teste o recebimento de e-mails via SMTP, o fluxo de atendimento, proteção antispam, moderação e permissões de acesso em homologação. Confirme identificação, políticas e demais exigências do CDC/Decreto 7.962/2013 antes de operar. O formulário por si só não comprova conformidade legal.
+
+## Identidade visual (v0.3.1)
+
+Paleta 01 — Leve e Natural: creme `#F9F6EF`, sálvia clara `#D9E2D1`, verde folha `#8DA37C`, laranja `#E07A5F` e pêssego `#F4C6B2`. Os textos mantêm neutros mais escuros para legibilidade; o laranja é o destaque dos botões. Logo e ilustrações originais preservadas. A vitrine e o tema WordPress usam a mesma direção de cores.
