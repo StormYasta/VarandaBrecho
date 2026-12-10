@@ -5,3 +5,9 @@
 .contact-card{background:var(--white)}
 .feature-grid article:nth-child(2){background:var(--palette-sage)}
 .feature-grid article:nth-child(3){background:var(--palette-peach)}
+
+/* Institutional manifesto — comfortable long-form reading. */
+.about-manifesto{max-width:76ch;margin:0 auto;color:var(--ink)}
+.about-manifesto p{font-size:clamp(15px,1.5vw,17px);line-height:1.85;margin:0 0 1.35em;color:var(--ink)}
+.about-manifesto .about-signature{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--green);font-style:italic;border-top:1px solid var(--line);padding-top:24px;margin-top:28px}
+.about-actions{max-width:76ch;margin:28px auto 0;display:flex;gap:12px;flex-wrap:wrap}

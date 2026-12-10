@@ -1,4 +1,4 @@
-# Varanda Brechó — MVP v0.3.2
+# Varanda Brechó — MVP v0.3.3
 
 Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para WooCommerce. Identidade extraída da imagem fornecida; textos, preços e peças são fictícios e devem ser aprovados. As imagens dos produtos são ilustrações locais, não fotografias do estoque.
 
@@ -45,3 +45,7 @@ Paleta 01 — Leve e Natural: creme `#F9F6EF`, sálvia clara `#D9E2D1`, verde fo
 ## Navegação superior (v0.3.2)
 
 A topbar substitui a sidebar em todas as páginas. No desktop, categorias, tamanhos e opções institucionais são dropdowns; no celular, o botão de menu abre a navegação abaixo do cabeçalho. O catálogo, a sacola e as páginas continuam independentes. As categorias e tamanhos do WooCommerce mantêm sua origem dinâmica; favoritos reais seguem pendentes. A seção histórica do menu lateral refere-se à v0.2.0, não à interface atual.
+
+## Texto institucional (v0.3.3)
+
+A página Sobre nós e o shortcode `[varanda_sobre]` foram atualizados com o texto integral fornecido pelo responsável pelo projeto, preservando sua redação. Páginas WordPress com conteúdo personalizado em vez do shortcode devem ser atualizadas manualmente.

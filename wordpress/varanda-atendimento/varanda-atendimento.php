@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Varanda Atendimento
  * Description: Atendimento privado e perguntas moderadas dos produtos WooCommerce.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Requires PHP: 8.0
  */
 if (!defined('ABSPATH')) exit;
@@ -85,7 +85,12 @@ function va_contact_shortcode() {
     <?php return ob_get_clean();
 }
 add_shortcode('varanda_contato','va_contact_shortcode');
-add_shortcode('varanda_sobre',function(){ob_start(); ?><section class="editorial"><h2>O encanto do garimpo.</h2><p>A proposta da Varanda é dar uma nova oportunidade a roupas e acessórios, valorizando estilo, personalidade e a moda circular.</p><p>Queremos que encontrar algo especial seja uma experiência leve, acolhedora e transparente.</p><a class="btn secondary" href="<?php echo esc_url(va_url('contato')); ?>">Fale conosco</a></section><?php return ob_get_clean();});
+add_shortcode('varanda_sobre',function(){ob_start(); ?><section class="editorial about-manifesto"><h2>O encanto do garimpo.</h2><p>A Varanda nasce da ideia de que uma roupa não precisa ser nova para ter valor, nem acompanhar as tendências do momento para expressar personalidade.</p>
+<p>Acreditamos na possibilidade de atribuir novos sentidos às coisas, prolongar histórias e construir outras formas de se relacionar com a moda e o consumo.</p>
+<p>Em uma sociedade marcada pela produção acelerada, pelo consumo excessivo e pela obsolescência programada, escolher a moda circular também é uma forma de questionar essa lógica. É se contrapor à ideia de que tudo precisa ser constantemente substituído para continuar tendo valor.</p>
+<p>Mas nossa escolha não é apenas ambiental. É também social. Reconhecemos que a indústria da moda está inserida em relações de produção marcadas por desigualdades, exploração do trabalho e concentração de riqueza. Por isso, acreditamos que consumir de maneira mais consciente envolve olhar para além das vitrines: compreender de onde vêm as coisas, como são produzidas e quais relações sustentam esse mercado.</p>
+<p>Na Varanda, cada peça é uma oportunidade de fazer diferente. De encontrar beleza no que já existe, valorizar a diversidade de estilos e democratizar o acesso a roupas e acessórios, sem abrir mão da qualidade, da personalidade e da expressão individual. Porque sustentabilidade também é prolongar a vida das coisas, questionar a lógica do descarte e reconhecer que um mundo mais justo passa, necessariamente, pela maneira como produzimos, consumimos e compartilhamos.</p>
+<p class="about-signature">Varanda Brechó — novas histórias para peças que ainda têm muito a contar.</p><div class="about-actions"><a class="btn secondary" href="<?php echo esc_url(va_url('contato')); ?>">Fale conosco</a></div></section><?php return ob_get_clean();});
 function va_submit_contact() {
     if (($_SERVER['REQUEST_METHOD']??'')!=='POST') va_result('atendimento','invalid');
     $name=sanitize_text_field(va_value('name')); $email=sanitize_email(va_value('email')); $subject=sanitize_text_field(va_value('subject')); $order=sanitize_text_field(va_value('order')); $message=sanitize_textarea_field(va_value('message'));
