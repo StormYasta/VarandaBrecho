@@ -15,6 +15,8 @@ add_action('after_setup_theme','varanda_setup');
 function varanda_assets() {
     wp_enqueue_style('varanda-theme', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
     wp_enqueue_style('varanda-store', get_template_directory_uri().'/assets/store.css', array('varanda-theme'), wp_get_theme()->get('Version'));
+    wp_enqueue_style('varanda-sidebar', get_template_directory_uri().'/assets/sidebar.css', array('varanda-store'), wp_get_theme()->get('Version'));
+    wp_enqueue_script('varanda-sidebar', get_template_directory_uri().'/assets/sidebar.js', array(), wp_get_theme()->get('Version'), true);
 }
 add_action('wp_enqueue_scripts','varanda_assets');
 function varanda_shop_url() { return function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/#colecao'); }

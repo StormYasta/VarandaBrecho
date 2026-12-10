@@ -1,4 +1,4 @@
-# Varanda Brechó — MVP v0.1.0
+# Varanda Brechó — MVP v0.2.0
 
 Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para WooCommerce. Identidade extraída da imagem fornecida; textos, preços e peças são fictícios e devem ser aprovados. As imagens dos produtos são ilustrações locais, não fotografias do estoque.
 
@@ -25,3 +25,9 @@ Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para Woo
 - O tema reaproveita identidade e CSS; catálogo, carrinho e checkout de produção são nativos do WooCommerce. Não é uma conversão automática de toda a lógica JavaScript. Filtros avançados e favoritos do tema real requerem configuração/plugin ou implementação adicional.
 - Sem credenciais, banco, hospedagem, catálogo verdadeiro ou contratos de pagamentos/frete. O tema ainda precisa ser testado em instalação real com WooCommerce e blocos de checkout.
 - A logo está recortada da captura recebida; solicite o original em PNG/SVG antes da publicação final.
+
+## Menu lateral (v0.2.0)
+
+- Desktop: navegação fixa à esquerda. Celular/tablet: menu lateral acionado pelo botão no cabeçalho, com fechamento por Escape, botão ou clique externo.
+- Na vitrine demonstrativa, categorias, tamanhos e favoritos usam o catálogo local. No WordPress, as categorias são obtidas da taxonomia `product_cat`, e tamanhos aparecem quando o atributo global `pa_tamanho` possui termos com produtos. Cadastre o atributo com slug `tamanho`. O grupo A Varanda usa o menu principal configurado em Aparência → Menus. A conta e o checkout continuam nativos do WooCommerce.
+- Favoritos reais continuam pendentes. O tema deve ser validado em WordPress/WooCommerce antes da produção.

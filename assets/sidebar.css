@@ -1,0 +1,57 @@
+
+/* Sidebar shared by the prototype and the WordPress theme. */
+:root{--sidebar-width:248px}
+.store-sidebar{background:var(--white);border-right:1px solid var(--line);padding:26px 18px 20px;color:var(--ink)}
+.sidebar-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 7px 27px;border-bottom:1px solid var(--line)}
+.sidebar-brand .brand img{width:48px;height:48px}
+.sidebar-label{font-size:10px;letter-spacing:1.7px;color:var(--olive);font-weight:700;margin:0 0 12px;padding:0 10px}
+.sidebar-nav{padding:23px 0;flex:1}
+.side-link,.sidebar-group summary,.sidebar-sub a{display:block;width:100%;padding:11px 12px;border-radius:4px;font-size:13px;color:var(--ink);text-decoration:none;text-align:left}
+.sidebar-group summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.sidebar-group summary::-webkit-details-marker{display:none}
+.sidebar-group summary::after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin-right:4px;transition:transform .15s}
+.sidebar-group[open]>summary::after{transform:rotate(225deg)}
+.sidebar-sub{margin:3px 0 9px 13px;padding-left:9px;border-left:1px solid var(--line)}
+.sidebar-sub a{font-size:12px;color:var(--muted);padding:9px 10px;overflow-wrap:anywhere}
+.sidebar-sub ul{list-style:none;margin:0;padding:0}
+.sidebar-sub ul.children,.sidebar-sub ul.sub-menu{padding-left:9px;margin-left:5px;border-left:1px solid var(--line)}
+.sidebar-nav a:hover,.sidebar-group summary:hover,.sidebar-nav a.is-current,.sidebar-nav .current-menu-item>a,.sidebar-nav .current-cat>a{background:#e9ede3;color:var(--green)}
+.sidebar-nav a.is-current,.sidebar-nav .current-menu-item>a,.sidebar-nav .current-cat>a{font-weight:700}
+.sidebar-group summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sidebar-foot{border-top:1px solid var(--line);padding:18px 10px 0;color:var(--muted);margin-top:auto}
+.sidebar-foot span{font-size:10px;letter-spacing:1.6px;font-weight:700;color:var(--olive)}
+.sidebar-foot p{font:italic 15px/1.4 var(--serif);margin:6px 0 0}
+.sidebar-toggle,.sidebar-close{display:none;background:transparent;border:0;color:var(--green);padding:7px;line-height:1}
+.sidebar-close{font-size:30px}
+.sidebar-backdrop[hidden]{display:none!important}
+.sidebar-backdrop{display:none}
+.site-shell{min-width:0}
+.site-shell .nav{justify-content:space-between}
+.header-context{display:none;font-size:12px;color:var(--muted);letter-spacing:.6px}
+@media(min-width:961px){
+ .store-sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-width);display:flex;flex-direction:column;overflow:auto;z-index:20}
+ .site-shell{margin-left:var(--sidebar-width)}
+ .site-shell .header .brand{display:none}
+ .header-context{display:block}
+ .site-shell .hero-copy{padding:clamp(28px,4vw,62px)}
+ .site-shell .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:410px}
+ .site-shell .hero h1{font-size:clamp(40px,4.4vw,70px)}
+ .admin-bar .store-sidebar{top:32px}
+ .admin-bar .site-shell .header{top:32px}
+}
+@media(min-width:961px) and (max-width:1250px){.site-shell .products,.site-shell .woocommerce .products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){
+ .sidebar-ready .sidebar-toggle,.sidebar-ready .sidebar-close{display:inline-flex;align-items:center;justify-content:center;flex:none}
+ .sidebar-ready .store-sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,88vw);display:flex;flex-direction:column;overflow:auto;z-index:25;transform:translateX(-101%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+ .sidebar-ready .store-sidebar.is-open{transform:translateX(0);visibility:visible}
+ .sidebar-ready .sidebar-backdrop:not([hidden]){display:block;position:fixed;inset:0;border:0;background:#20291e66;z-index:24}
+ .sidebar-ready body.sidebar-open{overflow:hidden}
+ .site-shell .nav{gap:8px}
+ .site-shell .header .brand{margin-right:auto}
+ .sidebar-ready body.admin-bar .store-sidebar{top:32px}
+ .admin-bar .site-shell .header{top:32px}
+}
+@media(max-width:400px){.site-shell .header .brand img{width:35px;height:35px}.site-shell .header .brand strong{font-size:19px}.site-shell .header .brand small{font-size:7px;letter-spacing:1.5px}.site-shell .nav{gap:5px}.sidebar-toggle{padding:4px}}
+
+@media(max-width:782px){.sidebar-ready body.admin-bar .store-sidebar{top:46px}.admin-bar .site-shell .header{top:46px}}
+@media(max-width:600px){.admin-bar .site-shell .header{top:0}}
