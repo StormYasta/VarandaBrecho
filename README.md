@@ -1,4 +1,4 @@
-# Varanda Brechó — MVP v0.2.0
+# Varanda Brechó — MVP v0.3.0
 
 Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para WooCommerce. Identidade extraída da imagem fornecida; textos, preços e peças são fictícios e devem ser aprovados. As imagens dos produtos são ilustrações locais, não fotografias do estoque.
 
@@ -7,7 +7,7 @@ Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para Woo
 - Vitrine: `index.html`, `assets/`. Sem dependências externas e sem build.
 - Execute `python -m http.server 8000` na raiz e abra `http://localhost:8000`.
 - Envie o conteúdo da raiz ao repositório, branch `main`. Em Settings → Pages → Build and deployment → Source, selecione GitHub Actions. Execute o workflow se necessário.
-- O workflow publica apenas `index.html` e `assets/`. PHP e WordPress não executam no GitHub Pages.
+- O workflow publica apenas os arquivos HTML da raiz e `assets/`. PHP e WordPress não executam no GitHub Pages.
 - Funcionalidades: categorias, favoritos, busca, tamanho, preço, detalhes, sacola persistente localmente, máximo de 1 por peça, checkout simulado sem dados pessoais. A sacola não reserva estoque. Sem pagamentos ou pedidos reais.
 
 ## WordPress / WooCommerce
@@ -31,3 +31,9 @@ Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para Woo
 - Desktop: navegação fixa à esquerda. Celular/tablet: menu lateral acionado pelo botão no cabeçalho, com fechamento por Escape, botão ou clique externo.
 - Na vitrine demonstrativa, categorias, tamanhos e favoritos usam o catálogo local. No WordPress, as categorias são obtidas da taxonomia `product_cat`, e tamanhos aparecem quando o atributo global `pa_tamanho` possui termos com produtos. Cadastre o atributo com slug `tamanho`. O grupo A Varanda usa o menu principal configurado em Aparência → Menus. A conta e o checkout continuam nativos do WooCommerce.
 - Favoritos reais continuam pendentes. O tema deve ser validado em WordPress/WooCommerce antes da produção.
+
+## Páginas e atendimento (v0.3.0)
+
+- A vitrine agora possui loja, seis páginas de produto, sobre e atendimento com navegação real por URLs HTML. A sacola continua em painel e localStorage. Formulários demonstrativos não enviam nem armazenam mensagens.
+- Instale também o plugin `wordpress/varanda-atendimento` como ZIP em Plugins → Adicionar novo. Ele cria páginas Sobre e Contato se não existirem; para páginas existentes, inclua os shortcodes `[varanda_sobre]` e `[varanda_contato]` manualmente. Configure Ajustes → Varanda Atendimento com dados reais e e-mail. Atendimentos ficam em registros privados e perguntas em fila de moderação; publique somente após escrever a resposta, sem dados pessoais. O WooCommerce mantém sua página individual nativa, com descrição e informações adicionais; o plugin acrescenta perguntas abaixo dela.
+- Teste o recebimento de e-mails via SMTP, o fluxo de atendimento, proteção antispam, moderação e permissões de acesso em homologação. Confirme identificação, políticas e demais exigências do CDC/Decreto 7.962/2013 antes de operar. O formulário por si só não comprova conformidade legal.
