@@ -1,4 +1,4 @@
-# Varanda Brechó — MVP v0.3.3
+# Varanda Brechó — MVP v0.3.4
 
 Vitrine demonstrativa mobile-first e tema clássico WordPress preparado para WooCommerce. Identidade extraída da imagem fornecida; textos, preços e peças são fictícios e devem ser aprovados. As imagens dos produtos são ilustrações locais, não fotografias do estoque.
 
@@ -49,3 +49,7 @@ A topbar substitui a sidebar em todas as páginas. No desktop, categorias, taman
 ## Texto institucional (v0.3.3)
 
 A página Sobre nós e o shortcode `[varanda_sobre]` foram atualizados com o texto integral fornecido pelo responsável pelo projeto, preservando sua redação. Páginas WordPress com conteúdo personalizado em vez do shortcode devem ser atualizadas manualmente.
+
+## Logo laranja (v0.3.4)
+
+A versão com detalhes florais laranja substitui a imagem inicial nas páginas da vitrine e no fallback do tema WordPress. O arquivo `assets/logo-laranja.avif` (384 × 384 px) é a versão otimizada para web. Se o WordPress possuir uma logo personalizada anterior, substitua-a em Aparência → Personalizar → Identidade do site. A imagem original permanece no histórico Git.

@@ -21,7 +21,7 @@ function varanda_assets() {
 }
 add_action('wp_enqueue_scripts','varanda_assets');
 function varanda_shop_url() { return function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/#colecao'); }
-function varanda_logo_url() { $id=get_theme_mod('custom_logo'); return $id ? wp_get_attachment_image_url($id,'full') : get_template_directory_uri().'/assets/logo.png'; }
+function varanda_logo_url() { $id=get_theme_mod('custom_logo'); return $id ? wp_get_attachment_image_url($id,'full') : get_template_directory_uri().'/assets/logo-laranja.avif'; }
 function varanda_cart_count() { return function_exists('WC') && WC()->cart ? WC()->cart->get_cart_contents_count() : 0; }
 function varanda_cart_fragment($fragments) { $fragments['span.varanda-count']='<span class="varanda-count">'.esc_html(varanda_cart_count()).'</span>'; return $fragments; }
 add_filter('woocommerce_add_to_cart_fragments','varanda_cart_fragment');
