@@ -28,3 +28,7 @@ O script instala WooCommerce, ativa o tema e o plugin de atendimento, cria pági
 - Instalar tema/plugin em uma instalação limpa de produção; não migrar produtos fictícios nem o mu-plugin local.
 
 Os testes automatizados de sintaxe e smoke test constam do workflow WordPress - homologação. A execução precisa ser confirmada antes de considerar a instalação validada.
+
+## Windows (PowerShell + Docker Desktop)
+
+Clone a branch, copie `.env.example` para `.env`, substitua as senhas de exemplo e execute `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\wordpress\local\bootstrap.ps1` na raiz. O bypass vale somente para o processo iniciado. Alternativamente execute `docker compose up -d --build` e `docker compose exec -T --user www-data wordpress sh /opt/varanda-local/install.sh`. O instalador verifica explicitamente o tema ativo após criar os dados. Não apague volumes ao investigar falhas.
