@@ -13,7 +13,6 @@ if ! wp plugin is-installed woocommerce; then
   if [ -n "${WC_VERSION:-}" ]; then wp plugin install woocommerce --version="$WC_VERSION"; else wp plugin install woocommerce; fi
 fi
 wp plugin activate woocommerce
-wp plugin activate varanda-atendimento
 wp option update blog_public 0
 wp option update timezone_string America/Sao_Paulo
 wp option update woocommerce_currency BRL
@@ -29,7 +28,27 @@ if [ "$(wp option get stylesheet)" != "varanda-brecho" ] || [ "$(wp option get t
   echo 'Falha ao ativar o tema Varanda; confira a listagem acima.' >&2
   exit 1
 fi
-wp rewrite structure '/%postname%/' --hard
-wp rewrite flush --hard
+# Activate the custom plugin after switching the theme and running WooCommerce setup.
+wp plugin activate varanda-atendimento
+wp plugin is-active varanda-atendimento || { echo 'Varanda Atendimento não está ativo.' >&2; exit 1; }
+wp eval 'if (!shortcode_exists("varanda_sobre") || !shortcode_exists("varanda_contato")) { WP_CLI::error("Shortcodes do atendimento indisponíveis."); }'
+wp rewrite structure '/%postname%/' 
+wp rewrite flush
+# Standard local Apache rules; do not overwrite an existing .htaccess.
+if [ ! -f .htaccess ] || [ ! -s .htaccess ]; then
+  cat > .htaccess <<'HTACCESS'
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
+HTACCESS
+fi
 wp core version
 wp plugin list --fields=name,status,version
