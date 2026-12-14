@@ -1,0 +1,47 @@
+name: WordPress - homologação
+on:
+  push:
+    branches: [feature/wordpress-implementation]
+  pull_request:
+    paths:
+      - 'wordpress/**'
+      - 'compose.yaml'
+      - '.github/workflows/wordpress-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar sintaxe
+        run: |
+          find wordpress -name '*.php' -print0 | xargs -0 -n1 php -l
+          sh -n wordpress/local/bootstrap.sh
+          find wordpress -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Subir WordPress local
+        run: |
+          cp .env.example .env
+          sed -i "s/^DB_PASSWORD=.*/DB_PASSWORD=$(openssl rand -hex 24)/;s/^DB_ROOT_PASSWORD=.*/DB_ROOT_PASSWORD=$(openssl rand -hex 24)/;s/^WP_ADMIN_PASSWORD=.*/WP_ADMIN_PASSWORD=$(openssl rand -hex 24)/" .env
+          docker compose config --quiet
+          sh wordpress/local/bootstrap.sh
+      - name: Verificar dados e páginas
+        run: |
+          docker compose exec -T --user www-data wordpress wp eval-file /opt/varanda-local/smoke.php
+          curl -fsSL http://127.0.0.1:8080/ > /tmp/varanda-home.html
+          grep -q 'Peças únicas' /tmp/varanda-home.html
+          curl -fsSL http://127.0.0.1:8080/sobre/ > /tmp/varanda-about.html
+          grep -q 'O encanto do garimpo' /tmp/varanda-about.html
+          curl -fsSL http://127.0.0.1:8080/contato/ > /tmp/varanda-contact.html
+          grep -q 'Enviar mensagem' /tmp/varanda-contact.html
+          product="$(docker compose exec -T --user www-data wordpress wp eval 'echo get_permalink(wc_get_product_id_by_sku("VAR-DEMO-BLAZER"));')"
+          curl -fsSL "$product" > /tmp/varanda-product.html
+          grep -q 'Perguntas sobre o produto' /tmp/varanda-product.html
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose logs --tail=100
+      - name: Encerrar containers
+        if: always()
+        run: docker compose down -v

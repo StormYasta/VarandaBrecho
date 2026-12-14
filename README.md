@@ -53,3 +53,7 @@ A página Sobre nós e o shortcode `[varanda_sobre]` foram atualizados com o tex
 ## Logo laranja (v0.3.4)
 
 A versão com detalhes florais laranja substitui a imagem inicial nas páginas da vitrine e no fallback do tema WordPress. O arquivo `assets/logo-laranja.avif` (384 × 384 px) é a versão otimizada para web. Se o WordPress possuir uma logo personalizada anterior, substitua-a em Aparência → Personalizar → Identidade do site. A imagem original permanece no histórico Git.
+
+## Fase 01 — implementação WordPress
+
+A branch `feature/wordpress-implementation` contém ambiente local Docker e WordPress/WooCommerce, catálogo fictício com estoque unitário, campos de segunda mão e filtros nativos de catálogo. Consulte [instruções de implementação](wordpress/IMPLEMENTACAO.md). O GitHub Pages continua sendo somente a demonstração aprovada.
