@@ -32,3 +32,10 @@ Os testes automatizados de sintaxe e smoke test constam do workflow WordPress - 
 ## Windows (PowerShell + Docker Desktop)
 
 Clone a branch, copie `.env.example` para `.env`, substitua as senhas de exemplo e execute `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\wordpress\local\bootstrap.ps1` na raiz. O bypass vale somente para o processo iniciado. Alternativamente execute `docker compose up -d --build` e `docker compose exec -T --user www-data wordpress sh /opt/varanda-local/install.sh`. O instalador verifica explicitamente o tema ativo após criar os dados. Não apague volumes ao investigar falhas.
+
+## Tema 0.5.0 — banners e campanhas na home
+
+- Acesse **Aparência → Banners e campanhas** como administrador. Cadastre até seis banners com título, imagem principal da Biblioteca de mídia, imagem alternativa para celular (opcional), descrição, texto alternativo e chamada/link opcional. O link aceita URL http(s) ou caminho interno como `/loja/`.
+- Marque **Exibir este banner**, organize com Subir/Descer e marque **Ativar carrossel da página inicial**. Clique em Salvar campanhas. Desativar o carrossel preserva os banners; sem campanhas válidas, a abertura original é exibida. O carrossel é manual (setas, indicadores e teclado), sem rotação automática.
+- O cadastro fica no banco de dados (`varanda_campaigns`), não nos arquivos do tema. Atualize apenas o tema; mantenha WooCommerce, Varanda Atendimento, produtos, pedidos e integrações existentes. Não execute o bootstrap local em produção.
+- Na homologação, valide a opção desligada, um banner ativo, múltiplos banners, ordem, imagens no desktop/mobile, links, foco/teclado e atualização do conteúdo. Confirme que catálogo, sacola e checkout permanecem funcionando.
