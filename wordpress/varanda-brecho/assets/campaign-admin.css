@@ -1,0 +1,21 @@
+.varanda-campaign-admin{max-width:1050px}
+.varanda-campaign-admin [hidden]{display:none!important}
+.varanda-campaign-master,.varanda-campaign-card{background:#fff;border:1px solid #c3c4c7;border-radius:4px;padding:18px 20px;margin:18px 0}
+.varanda-campaign-master p{margin:8px 0 0}
+.varanda-campaign-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.varanda-campaign-card-head h2{margin:0}
+.varanda-campaign-card-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.varanda-campaign-active{display:block;margin:10px 0 16px}
+.varanda-campaign-admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.varanda-campaign-media{min-width:0}
+.varanda-campaign-media-preview{display:grid;place-items:center;background:#f6f7f7;border:1px dashed #a7aaad;border-radius:4px;height:150px;margin-top:8px;overflow:hidden}
+.varanda-campaign-media-preview img{width:100%;height:100%;object-fit:contain}
+.varanda-campaign-media-preview span{color:#646970;text-align:center;padding:10px}
+.varanda-campaign-media-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.varanda-campaign-fields{display:grid;gap:12px;margin-top:8px}
+.varanda-campaign-fields label{display:grid;gap:5px;font-weight:600;min-width:0}
+.varanda-campaign-fields input,.varanda-campaign-fields textarea{width:100%;max-width:100%;min-width:0;font-weight:400}
+.varanda-campaign-copy-preview{display:grid;gap:7px;background:#D9E2D1;border-radius:4px;padding:16px 18px;margin-top:16px;overflow-wrap:anywhere}
+.varanda-campaign-copy-preview small{color:#40563B}.varanda-campaign-copy-preview strong{font-family:Georgia,serif;font-size:22px;line-height:1.2;color:#282e25}
+.varanda-campaign-copy-preview span{white-space:pre-line}.varanda-campaign-preview-button{justify-self:start;padding:6px 14px;border:1px solid #a84932;background:#E07A5F;border-radius:3px;font-weight:600}
+@media(max-width:782px){.varanda-campaign-admin-grid{grid-template-columns:minmax(0,1fr)}.varanda-campaign-card,.varanda-campaign-master{padding:14px}.varanda-campaign-media-preview{height:130px}}
