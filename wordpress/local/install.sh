@@ -22,14 +22,15 @@ wp option update woocommerce_hide_out_of_stock_items yes
 wp option update woocommerce_coming_soon no
 wp option update woocommerce_calc_taxes no
 wp eval-file /opt/varanda-local/seed.php
-wp theme activate varanda-brecho
+# WooCommerce não precisa ser carregado neste comando administrativo de troca de tema.
+wp --skip-plugins theme activate varanda-brecho
 wp theme list --fields=name,status,version
 if [ "$(wp option get stylesheet)" != "varanda-brecho" ] || [ "$(wp option get template)" != "varanda-brecho" ]; then
   echo 'Falha ao ativar o tema Varanda; confira a listagem acima.' >&2
   exit 1
 fi
 # Activate the custom plugin after switching the theme and running WooCommerce setup.
-wp plugin activate varanda-atendimento
+wp --skip-plugins=woocommerce plugin activate varanda-atendimento
 wp plugin is-active varanda-atendimento || { echo 'Varanda Atendimento não está ativo.' >&2; exit 1; }
 wp eval 'if (!shortcode_exists("varanda_sobre") || !shortcode_exists("varanda_contato")) { WP_CLI::error("Shortcodes do atendimento indisponíveis."); }'
 wp rewrite structure '/%postname%/' 
