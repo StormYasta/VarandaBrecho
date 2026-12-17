@@ -42,3 +42,4 @@ function varanda_product_help_link() { echo '<p class="text-link"><a href="'.esc
 add_action('woocommerce_single_product_summary','varanda_product_help_link',45);
 
 require_once get_template_directory().'/inc/pieces.php';
+require_once get_template_directory().'/inc/campaigns.php';
